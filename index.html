@@ -1,0 +1,401 @@
+<title>野球スイングチェッカー — サポート</title>
+<style>
+  :root {
+    --bg: #f4f2ee;
+    --bg-card: #ffffff;
+    --text: #0c1b35;
+    --text-muted: #5a6478;
+    --accent: #e8590c;
+    --green: #16a34a;
+    --border: #e0ddd7;
+    --nav-bg: #0c1b35;
+    --nav-text: #ffffff;
+    --hero-bg: #0c1b35;
+    --hero-text: #ffffff;
+    --hero-sub: rgba(255,255,255,0.65);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c1b35;
+      --bg-card: #152340;
+      --text: #f0ede8;
+      --text-muted: #8a96ae;
+      --border: #1e3056;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1b35;
+    --bg-card: #152340;
+    --text: #f0ede8;
+    --text-muted: #8a96ae;
+    --border: #1e3056;
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f2ee;
+    --bg-card: #ffffff;
+    --text: #0c1b35;
+    --text-muted: #5a6478;
+    --border: #e0ddd7;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--nav-bg);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-logo {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--nav-text);
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--accent); }
+  nav a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.15s;
+  }
+  nav a:hover { color: #fff; }
+  .nav-links { display: flex; gap: 24px; }
+
+  /* HERO */
+  .hero {
+    background: var(--hero-bg);
+    padding: 72px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(232,89,12,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-icon {
+    font-size: 56px;
+    line-height: 1;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 6vw, 42px);
+    font-weight: 800;
+    color: var(--hero-text);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--hero-sub);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .hero-desc {
+    margin-top: 24px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  /* MAIN */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 64px 24px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+
+  /* SECTION */
+  section h2 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  section h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+    text-wrap: balance;
+  }
+  section p {
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  section p + p { margin-top: 12px; }
+
+  /* STEPS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-card);
+  }
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-body strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .step-body span {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  /* PRIVACY CARD */
+  .privacy-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-top: 24px;
+  }
+  .privacy-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 16px;
+  }
+  .privacy-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .privacy-item:first-child { padding-top: 0; }
+  .privacy-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 140px;
+    flex-shrink: 0;
+  }
+  .privacy-val {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .tag {
+    display: inline-block;
+    background: rgba(22,163,74,0.12);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    letter-spacing: 0.04em;
+  }
+
+  /* CONTACT */
+  .contact-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-top: 24px;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .contact-row:first-child { padding-top: 0; }
+  .contact-row .icon { font-size: 18px; width: 28px; text-align: center; flex-shrink: 0; }
+  .contact-row a { color: var(--accent); text-decoration: none; }
+  .contact-row a:hover { text-decoration: underline; }
+
+  /* DIVIDER */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--nav-bg);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    line-height: 1.8;
+  }
+</style>
+
+<nav>
+  <span class="nav-logo">⚾ 野球<span>スイング</span>チェッカー</span>
+  <div class="nav-links">
+    <a href="#howto">使い方</a>
+    <a href="#privacy">プライバシー</a>
+    <a href="#contact">お問い合わせ</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <span class="hero-icon">⚾</span>
+  <h1>野球<em>スイング</em>チェッカー</h1>
+  <p class="hero-sub">Baseball Swing Checker</p>
+  <p class="hero-desc">iPhoneをバットのように振るだけで、スイングスピード・軌道・安定性を計測。草野球プレイヤーのバッティング改善をサポートするアプリです。</p>
+</div>
+
+<main>
+
+  <section id="howto">
+    <h2>使い方</h2>
+    <h3>4ステップで計測完了</h3>
+    <p>特別な機器は不要。iPhoneだけでプロ水準の分析が受けられます。</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>iPhoneを持ってバッターボックスへ</strong>
+          <span>グリップ部分にiPhoneを当て、バット軸に沿わせて握ります</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>「計測スタート」をタップして構える</strong>
+          <span>2秒間静止すると短い振動でお知らせします</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>振動を感じたら全力でスイング</strong>
+          <span>加速度センサーがスイングを自動検出します</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>長い振動で計測完了・結果を確認</strong>
+          <span>スコア・スピード・軌道・アドバイスが表示されます</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="privacy">
+    <h2>プライバシーポリシー</h2>
+    <h3>データの取り扱いについて</h3>
+    <p>野球スイングチェッカーは、ユーザーのプライバシーを尊重します。本アプリにおける個人情報・データの取り扱いについて説明します。</p>
+    <div class="privacy-card">
+      <div class="privacy-item">
+        <span class="privacy-label">収集するデータ</span>
+        <span class="privacy-val">加速度センサー・ジャイロスコープのデータ（スイング計測のみに使用）。外部サーバーへの送信は行いません。</span>
+      </div>
+      <div class="privacy-item">
+        <span class="privacy-label">データの保存先</span>
+        <span class="privacy-val">計測履歴はお使いのiPhone内にのみ保存されます。<span class="tag">端末内のみ</span></span>
+      </div>
+      <div class="privacy-item">
+        <span class="privacy-label">第三者への提供</span>
+        <span class="privacy-val">個人を特定できる情報の収集・第三者への提供は行いません。</span>
+      </div>
+      <div class="privacy-item">
+        <span class="privacy-label">広告について</span>
+        <span class="privacy-val">Google AdMobによるバナー広告を表示しています。広告の配信にあたってはGoogleのプライバシーポリシーが適用されます。</span>
+      </div>
+      <div class="privacy-item">
+        <span class="privacy-label">センサーの使用目的</span>
+        <span class="privacy-val">加速度センサーおよびジャイロスコープは、バッティングスイングの計測・分析のためにのみ使用します。</span>
+      </div>
+      <div class="privacy-item">
+        <span class="privacy-label">ポリシーの変更</span>
+        <span class="privacy-val">本ポリシーを変更する場合はこのページにて告知します。</span>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <section id="contact">
+    <h2>お問い合わせ</h2>
+    <h3>サポート</h3>
+    <p>ご不明な点・不具合のご報告はメールにてお受けしています。</p>
+    <div class="contact-card">
+      <div class="contact-row">
+        <span class="icon">✉️</span>
+        <span>メール：<a href="mailto:tajimaru1209@gmail.com">tajimaru1209@gmail.com</a></span>
+      </div>
+      <div class="contact-row">
+        <span class="icon">🛠</span>
+        <span>開発者：Hiroaki Tajima</span>
+      </div>
+      <div class="contact-row">
+        <span class="icon">📱</span>
+        <span>対応OS：iOS 17.0 以降</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Hiroaki Tajima. All rights reserved.<br>
+  野球スイングチェッカー — Baseball Swing Checker
+</footer>
